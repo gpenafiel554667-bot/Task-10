@@ -1,0 +1,68 @@
+/* Flex container for horizontal layout */
+.flex-container {
+    display: flex;
+    gap: 24px; /* space between form and table */
+}
+
+/* Form side */
+.form-side {
+    flex: 1; /* takes half of container */
+}
+
+/* Table side */
+.table-side {
+    flex: 2; /* table gets more space */
+    overflow-x: auto; /* scroll if table is wide */
+}
+
+/* Table styles (reuse previous) */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+th, td {
+    padding: 10px;
+    border-bottom: 1px solid #e5e7eb;
+    text-align: left;
+}
+
+th {
+    background: #f1f5f9;
+    font-weight: 600;
+}
+
+tr:nth-child(even) td {
+    background: #fafafa;
+}
+
+td a {
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    display: inline-block;
+    margin-right: 4px;
+}
+
+td a[href*="edit"] {
+    background: #e0f2fe;
+    color: #0369a1;
+}
+
+td a[href*="delete"] {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+/* Responsive: stack form and table on small screens */
+@media (max-width: 900px) {
+    .flex-container {
+        flex-direction: column;
+    }
+
+    .form-side, .table-side {
+        flex: 1;
+    }
+}
